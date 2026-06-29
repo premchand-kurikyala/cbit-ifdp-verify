@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Verification — CBIT IFDP 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f0e8; min-height: 100vh; }
+
+  .header {
+    background: #1a1a6e;
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header h1 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  .header p  { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+
+  .container { max-width: 560px; margin: 40px auto; padding: 0 16px; }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+  }
+
+  .card h2 { font-size: 15px; color: #333; margin-bottom: 16px; }
+
+  .input-row { display: flex; gap: 10px; }
+  input[type="text"] {
+    flex: 1; padding: 10px 14px;
+    border: 1.5px solid #ddd; border-radius: 8px;
+    font-size: 14px; font-family: monospace;
+    outline: none; transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { border-color: #1a1a6e; }
+  button {
+    padding: 10px 20px; background: #1a1a6e; color: white;
+    border: none; border-radius: 8px; font-size: 14px;
+    cursor: pointer; font-weight: 500; transition: background 0.2s;
+  }
+  button:hover { background: #2a2a9e; }
+
+  #result { margin-top: 20px; }
+
+  .valid-card {
+    background: #f0faf4;
+    border: 1.5px solid #4caf50;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .valid-card .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #4caf50; color: white;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .valid-card .field { margin-bottom: 10px; }
+  .valid-card .field label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px; }
+  .valid-card .field span { font-size: 14px; color: #222; font-weight: 500; }
+
+  .invalid-card {
+    background: #fff5f5;
+    border: 1.5px solid #f44336;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .invalid-card .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f44336; color: white;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .invalid-card p { font-size: 13px; color: #666; }
+
+  .hint { font-size: 12px; color: #999; margin-top: 10px; }
+
+  .footer { text-align: center; font-size: 12px; color: #aaa; padding: 24px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>CBIT Certificate Verification</h1>
+    <p>Chaitanya Bharathi Institute of Technology, Hyderabad</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>Verify Certificate</h2>
+    <div class="input-row">
+      <input type="text" id="certId" placeholder="e.g. CBIT/IFDP/2026/001" />
+      <button onclick="verify()">Verify</button>
+    </div>
+    <p class="hint">Enter the certificate number printed on the certificate.</p>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>About this FDP</h2>
+    <div style="font-size:13px; color:#555; line-height:1.7;">
+      <strong>Title:</strong> Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems<br>
+      <strong>Dates:</strong> 22nd – 27th June 2026 (6 days)<br>
+      <strong>Organizer:</strong> Dept. of CSE(AI&ML), CBIT (A), Hyderabad<br>
+      <strong>Type:</strong> International Faculty Development Programme
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  &copy; 2026 Chaitanya Bharathi Institute of Technology · CSE(AI&ML) Department
+</div>
+
+<script>
+// ── PARTICIPANT DATABASE ──────────────────────────────────────────
+// Add each participant here as: "SERIAL": { name, salutation, serial }
+const certificates = {
+  "CBIT/IFDP/2026/001": {
+    salutation: "Mr.",
+    name: "K. Premchand",
+    serial: "CBIT/IFDP/2026/001",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd – 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  // Add more participants below:
+  // "CBIT/IFDP/2026/002": { salutation: "Ms.", name: "...", serial: "CBIT/IFDP/2026/002", fdp: "...", dates: "...", dept: "..." },
+};
+// ─────────────────────────────────────────────────────────────────
+
+function verify() {
+  const input = document.getElementById('certId').value.trim().toUpperCase();
+  const key = Object.keys(certificates).find(k => k.toUpperCase() === input);
+  const div = document.getElementById('result');
+
+  if (key) {
+    const c = certificates[key];
+    div.innerHTML = `
+      <div class="valid-card">
+        <div class="badge">✓ Verified</div>
+        <div class="field"><label>Name</label><span>${c.salutation} ${c.name}</span></div>
+        <div class="field"><label>Certificate No.</label><span>${c.serial}</span></div>
+        <div class="field"><label>Programme</label><span>${c.fdp}</span></div>
+        <div class="field"><label>Duration</label><span>${c.dates}</span></div>
+        <div class="field"><label>Organizer</label><span>${c.dept}</span></div>
+      </div>`;
+  } else {
+    div.innerHTML = `
+      <div class="invalid-card">
+        <div class="badge">✗ Not Found</div>
+        <p>No certificate found for <strong>${input}</strong>.<br>Please check the number and try again.</p>
+      </div>`;
+  }
+}
+
+// Auto-verify if ?id=CBIT/IFDP/2026/001 is in the URL
+window.onload = () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if (id) {
+    document.getElementById('certId').value = id;
+    verify();
+  }
+};
+</script>
+</body>
+</html>
