@@ -123,18 +123,207 @@
 
 <script>
 // ── PARTICIPANT DATABASE ──────────────────────────────────────────
-// Add each participant here as: "SERIAL": { name, salutation, serial }
 const certificates = {
   "CBIT/IFDP/2026/001": {
-    salutation: "Mr.",
-    name: "K. Premchand",
+    salutation: "Dr.",
+    name: "Y. Ramadevi",
     serial: "CBIT/IFDP/2026/001",
     fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
-    dates: "22nd – 27th June 2026",
+    dates: "22nd - 27th June 2026",
     dept: "CSE(AI&ML), CBIT (A), Hyderabad"
   },
-  // Add more participants below:
-  // "CBIT/IFDP/2026/002": { salutation: "Ms.", name: "...", serial: "CBIT/IFDP/2026/002", fdp: "...", dates: "...", dept: "..." },
+  "CBIT/IFDP/2026/002": {
+    salutation: "Dr.",
+    name: "Garlapati Narayana",
+    serial: "CBIT/IFDP/2026/002",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/003": {
+    salutation: "Dr.",
+    name: "Y. C. A. Padmanabha Reddy",
+    serial: "CBIT/IFDP/2026/003",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/004": {
+    salutation: "Dr.",
+    name: "K. Prabhakar",
+    serial: "CBIT/IFDP/2026/004",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/005": {
+    salutation: "Dr.",
+    name: "K. Mary Sudha Rani",
+    serial: "CBIT/IFDP/2026/005",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/006": {
+    salutation: "Mrs.",
+    name: "G. Kavita",
+    serial: "CBIT/IFDP/2026/006",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/007": {
+    salutation: "Dr.",
+    name: "D. Naga Jyothi",
+    serial: "CBIT/IFDP/2026/007",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/008": {
+    salutation: "Dr.",
+    name: "B. Sateesh",
+    serial: "CBIT/IFDP/2026/008",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/009": {
+    salutation: "Dr.",
+    name: "B. Swathi Sowmya",
+    serial: "CBIT/IFDP/2026/009",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/010": {
+    salutation: "Mr.",
+    name: "Panigrahi Srikanth",
+    serial: "CBIT/IFDP/2026/010",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/011": {
+    salutation: "Mr.",
+    name: "N. V. Krishna Rao",
+    serial: "CBIT/IFDP/2026/011",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/012": {
+    salutation: "Ms.",
+    name: "Golla Baby Lakshmi Prasanna",
+    serial: "CBIT/IFDP/2026/012",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/013": {
+    salutation: "Mrs.",
+    name: "Ramya Thavva",
+    serial: "CBIT/IFDP/2026/013",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/014": {
+    salutation: "Ms.",
+    name: "Falak Naaz",
+    serial: "CBIT/IFDP/2026/014",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/015": {
+    salutation: "Ms.",
+    name: "P. Venkata Lakshmi Durga",
+    serial: "CBIT/IFDP/2026/015",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/016": {
+    salutation: "Mrs.",
+    name: "Narala Swarnalatha",
+    serial: "CBIT/IFDP/2026/016",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/017": {
+    salutation: "Mr.",
+    name: "Kurkiyala Premchand",
+    serial: "CBIT/IFDP/2026/017",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/018": {
+    salutation: "Ms.",
+    name: "Akshara Gujjari",
+    serial: "CBIT/IFDP/2026/018",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/019": {
+    salutation: "Mrs.",
+    name: "R. Lavanya",
+    serial: "CBIT/IFDP/2026/019",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/020": {
+    salutation: "Mr.",
+    name: "Nagendra Prasad",
+    serial: "CBIT/IFDP/2026/020",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/021": {
+    salutation: "Mr.",
+    name: "R. Anand Raj",
+    serial: "CBIT/IFDP/2026/021",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/022": {
+    salutation: "Mr.",
+    name: "Lokesh Mariserla",
+    serial: "CBIT/IFDP/2026/022",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/023": {
+    salutation: "Mrs.",
+    name: "B. Shirisha",
+    serial: "CBIT/IFDP/2026/023",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/024": {
+    salutation: "Mrs.",
+    name: "Sushmitha Heerekar",
+    serial: "CBIT/IFDP/2026/024",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  },
+  "CBIT/IFDP/2026/025": {
+    salutation: "Mr.",
+    name: "N. D. Ramesh",
+    serial: "CBIT/IFDP/2026/025",
+    fdp: "Next-Gen AI for a Sustainable Future: LLMs, RAG, and Agentic Systems",
+    dates: "22nd - 27th June 2026",
+    dept: "CSE(AI&ML), CBIT (A), Hyderabad"
+  }
 };
 // ─────────────────────────────────────────────────────────────────
 
